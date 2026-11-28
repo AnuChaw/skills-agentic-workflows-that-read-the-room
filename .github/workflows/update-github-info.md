@@ -81,6 +81,12 @@ Include relevant Awesome Copilot workflows with their source links; do not
 apply the seven-day announcement window to this workflow catalog.
 Do not invent announcements or add unrelated content.
 
+Make the edit with the file edit/write tool, never with shell redirects,
+heredocs, or `&&` chains. Then run each of these as its own separate shell call
+containing a single command: `git checkout -b <new-branch-name>`,
+`git add site/content/github-info.md`, and `git commit -m "<message>"`. Pass
+that exact branch name as `branch` to `create_pull_request`.
+
 Check for an existing open pull request from this workflow before proposing
 another update. If one exists, or there are no useful new changes, call `noop`
 with a brief reason. If a required file, source, or tool is unavailable, call
